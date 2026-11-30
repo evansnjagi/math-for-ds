@@ -89,11 +89,11 @@ def dot(a: list[float], b: list[float]) -> float:
         raise ValueError(f"a and b have unequal lengths. i.e. a has {len(a)} and b has {len(b)}")
 
     result = []
-
     for i in range(len(a)):
         result.append(a[i] * b[i])
-        
+
+    total = 0
     for i in range(len(a)):
-        product += result[i]
-    return product
+        total += result[i]
+    return total
 

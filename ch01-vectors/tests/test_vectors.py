@@ -79,3 +79,6 @@ def test_dot_does_not_modify_input():
 
     assert result == 32
     assert a == a and b == b
+
+def test_dot_empty_vectors():
+    assert dot([],[]) == 0
