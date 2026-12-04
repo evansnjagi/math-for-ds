@@ -5,7 +5,7 @@ Chapter 1: Vector addition and scalar multiplication
 # Import 
 import pytest
 
-from vectors import add, scale, dot
+from vectors import add, scale, dot, norm
 
 # 1. Vector addition test
 def test_add_basic():
@@ -52,7 +52,7 @@ def test_scale_does_not_modify_input():
     assert result == [2, 4, 6]
 
 """
-Vectors: Chapter 2
+Vectors: Chapter 1
     The dot product
 """
 def test_dot_return():
@@ -82,3 +82,34 @@ def test_dot_does_not_modify_input():
 
 def test_dot_empty_vectors():
     assert dot([],[]) == 0
+
+"""
+Vectors: Chapter 1
+    Norm
+"""
+def test_norm_basic():
+    expected = 5.0
+
+    result = norm([3, 4])
+
+    assert result == expected
+
+def test_norm_empty_list():
+    expected = 0
+
+    result = norm([])
+    assert result == expected
+
+def test_norm_single_entry():
+    expected = 7
+
+    result = norm([7])
+
+    assert result == expected
+
+def test_norm_does_not_modify_input():
+    original = [3, 4]
+
+    norm(original)
+
+    assert original == [3, 4]

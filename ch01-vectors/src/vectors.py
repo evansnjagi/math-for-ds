@@ -1,3 +1,6 @@
+# Import
+import math
+
 """
 Chapter 1: Vectors
     Vector addition and scalar multiplication
@@ -97,3 +100,22 @@ def dot(a: list[float], b: list[float]) -> float:
         total += result[i]
     return total
 
+"""
+Chapter 1: Vectors
+Norm
+"""
+def norm(v: list[float]) -> float:
+    """
+    The square root of the dot product of vector, v against itself.
+
+    Parameters
+    ----------
+    v: list[float]
+        The vector to compute the norm.
+    
+    Returns
+    -------
+    float
+        The norm of a vector, v.
+    """
+    return math.sqrt(dot(v, v))
