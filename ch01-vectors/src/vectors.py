@@ -119,3 +119,25 @@ def norm(v: list[float]) -> float:
         The norm of a vector, v.
     """
     return math.sqrt(dot(v, v))
+
+"""
+Chapter 1: Vectors
+Distance
+"""
+def distance(a: list[float], b: list[float]) -> float:
+    """
+    How far apart vectors a and b are.
+
+    Parameters
+    ---------
+    a: list[float]
+        Vector a.
+    b: list[float]
+        Vector b.
+
+    Returns
+    -------
+    float
+        The distance between b and a, that is ||b - a||.
+    """
+    return norm(add(b, scale(-1, a)))

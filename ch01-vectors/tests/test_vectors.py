@@ -5,7 +5,7 @@ Chapter 1: Vector addition and scalar multiplication
 # Import 
 import pytest
 
-from vectors import add, scale, dot, norm
+from vectors import add, scale, dot, norm, distance
 
 # 1. Vector addition test
 def test_add_basic():
@@ -113,3 +113,53 @@ def test_norm_does_not_modify_input():
     norm(original)
 
     assert original == [3, 4]
+
+"""
+Chapter 1: Vectors
+Distance
+"""
+def test_distance_basic():
+    a = [1, 2]
+    b = [2, 4]
+
+    expected = 2.236067977 # rtol is e-8.
+
+    result = distance(a, b)
+
+    assert result == pytest.approx(expected)
+
+def test_distance_same_vector():
+    a = [1, 2]
+
+    expected = 0.0
+
+    result = distance(a, a)
+
+    assert result == expected 
+
+
+def test_distance_always_positive_equal_zero():
+    a = [-1, -2]
+
+    b = [-4, -6]
+
+    result = distance(a, b)
+
+    assert result >= 0
+
+def test_distance_associative():
+    a = [1, 2]
+    b = [4, 6]
+
+    result = distance(a, b)
+    result_reversed = distance(b, a)
+
+    assert result == result_reversed
+
+def test_distance_does_not_modify_input():
+    a = [1, 2]
+    b = [4, 6]
+
+    distance(a, b)
+
+    assert a == [1, 2] and b == [4, 6]
