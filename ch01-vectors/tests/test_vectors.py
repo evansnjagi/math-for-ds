@@ -5,7 +5,7 @@ Chapter 1: Vector addition and scalar multiplication
 # Import 
 import pytest
 
-from vectors import add, scale, dot, norm, distance
+from vectors import add, scale, dot, norm, distance, cosine_similarity
 
 # 1. Vector addition test
 def test_add_basic():
@@ -163,3 +163,46 @@ def test_distance_does_not_modify_input():
     distance(a, b)
 
     assert a == [1, 2] and b == [4, 6]
+
+"""
+Chapter 1: Vectors
+Cosine similarity
+"""
+def test_cosine_similarity_basic():
+    a = [3, 4]
+    b = [2, 0]
+
+    result = cosine_similarity(a, b)
+
+    assert result == pytest.approx(0.6)
+
+def test_cosine_similarity_follows_cauchy_schwarz_inequality():
+    a  = [1, 1]
+    b = [2, 2]
+
+    assert abs(cosine_similarity(a, b)) <= 1
+
+def test_cosine_similarity_parallel_vectors():
+    a  = (1, 2)
+    b = (2, 4)
+    c = (-1, -2)
+
+    result = cosine_similarity(a, b)
+    result_opposite = cosine_similarity(a, c)
+
+    assert abs(result) == pytest.approx(1) and abs(result_opposite) == pytest.approx(1)
+
+def test_cosine_similarity_does_not_change_input():
+    a = [1, 2]
+    b = [2, 4]
+
+    result = cosine_similarity(a, b)
+
+    assert a == [1, 2] and b == [2, 4]
+
+def test_cosine_similarity_zero_norm():
+    a = [1, 1]
+    b = [0, 0]
+
+    with pytest.raises(ValueError, match="indeterminate state"):
+        cosine_similarity(a, b)    
