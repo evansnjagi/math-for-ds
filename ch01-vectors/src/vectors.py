@@ -141,3 +141,27 @@ def distance(a: list[float], b: list[float]) -> float:
         The distance between b and a, that is ||b - a||.
     """
     return norm(add(b, scale(-1, a)))
+
+"""
+Chapter 1: Vectors
+cosine similarity
+"""
+def cosine_similarity(a: list[float], b: list[float]) -> float:
+    """
+    Cosine similarity, that is dot(a, b)/norm(a) * norm(b). 
+
+    Parameters
+    ----------
+    a: list[float]
+        Vector a
+    b: list[float]
+        Vectpr b
+    
+    Returns
+    -------
+    float
+        How similar vector a and b are.
+    """
+    if not norm(a) or not norm(b):
+        raise ValueError("norm = 0, indeterminate state!")
+    return dot(a, b)/ (norm(a) * norm(b))
